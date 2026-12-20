@@ -29,7 +29,6 @@ RTTI_END_STRUCT
 RTTI_BEGIN_CLASS(nap::ComputeLineComponent)
 	RTTI_PROPERTY("LineMesh",			&nap::ComputeLineComponent::mLineMesh,		nap::rtti::EPropertyMetaData::Required)
 	RTTI_PROPERTY("Properties",			&nap::ComputeLineComponent::mProperties,	nap::rtti::EPropertyMetaData::Required | nap::rtti::EPropertyMetaData::Embedded)
-	RTTI_PROPERTY("ClockSpeed",			&nap::ComputeLineComponent::mClockSpeed,	nap::rtti::EPropertyMetaData::Default)
 	RTTI_PROPERTY("Readback",			&nap::ComputeLineComponent::mReadback,		nap::rtti::EPropertyMetaData::Default)
 	RTTI_PROPERTY("ResetStorage",		&nap::ComputeLineComponent::mResetStorage,	nap::rtti::EPropertyMetaData::Default)
 RTTI_END_CLASS
@@ -60,7 +59,6 @@ namespace nap
 
 		auto* resource = getComponent<ComputeLineComponent>();
 		mProperties = resource->mProperties;
-		mClockSpeed = resource->mClockSpeed;
 		mLineMesh = resource->mLineMesh.get();
 		mReadback = resource->mReadback;
 		mResetStorage = resource->mResetStorage;
@@ -72,16 +70,6 @@ namespace nap
 		createBufferBinding("InNormals", mLineMesh->getNormalBuffer(LineMesh::EBufferRank::Read), getMaterialInstance());
 		createBufferBinding("InUVs", mLineMesh->getUVBuffer(LineMesh::EBufferRank::Read), getMaterialInstance());
 		createBufferBinding("InColors", mLineMesh->getColorBuffer(LineMesh::EBufferRank::Read), getMaterialInstance());
-
-		// Set smooth timing values
-		for (auto* smoother : { &mAmplitudeSmoother, &mWavelengthSmoother, &mOffsetSmoother, &mSpeedSmoother, &mShiftSmoother })
-			smoother->mSmoothTime = mProperties.mSmoothTime;
-
-		mAmplitudeSmoother.setValue(mProperties.mAmplitude->mValue);
-		mWavelengthSmoother.setValue(mProperties.mWavelength->mValue);
-		mOffsetSmoother.setValue(mProperties.mOffset->mValue);
-		mSpeedSmoother.setValue(mProperties.mClockSpeed->mValue);
-		mShiftSmoother.setValue(mProperties.mShift->mValue);
 
 		mRandomSeed =
 		{
@@ -101,21 +89,15 @@ namespace nap
 		if (!mEnabled)
 			return;
 
-		// Update smoothers
-		mSpeedSmoother.update(mProperties.mClockSpeed->mValue, deltaTime);
-		mWavelengthSmoother.update(mProperties.mWavelength->mValue, deltaTime);
-		mAmplitudeSmoother.update(mProperties.mAmplitude->mValue, deltaTime);
-		mOffsetSmoother.update(mProperties.mOffset->mValue, deltaTime);
-		mShiftSmoother.update(mProperties.mShift->mValue, deltaTime);
-
 		// Update current time
-		mElapsedClockTime += (deltaTime * mSpeedSmoother.getValue() * mClockSpeed);
+		mElapsedClockTime += (deltaTime * mProperties.mClockSpeed->mValue);
+
 		auto* ubo = getMaterialInstance().getOrCreateUniform("UBO"); assert(ubo != nullptr);
 		ubo->getOrCreateUniform<UniformFloatInstance>("elapsedTime")->setValue(static_cast<float>(mElapsedClockTime));
-		ubo->getOrCreateUniform<UniformFloatInstance>("wavelength")->setValue(mWavelengthSmoother.getValue());
-		ubo->getOrCreateUniform<UniformFloatInstance>("amplitude")->setValue(mAmplitudeSmoother.getValue());
-		ubo->getOrCreateUniform<UniformFloatInstance>("offset")->setValue(mOffsetSmoother.getValue());
-		ubo->getOrCreateUniform<UniformFloatInstance>("shift")->setValue(mShiftSmoother.getValue());
+		ubo->getOrCreateUniform<UniformFloatInstance>("wavelength")->setValue(mProperties.mWavelength->mValue);
+		ubo->getOrCreateUniform<UniformFloatInstance>("amplitude")->setValue(mProperties.mAmplitude->mValue);
+		ubo->getOrCreateUniform<UniformFloatInstance>("offset")->setValue(mProperties.mOffset->mValue);
+		ubo->getOrCreateUniform<UniformFloatInstance>("shift")->setValue(mProperties.mShift->mValue);
 		ubo->getOrCreateUniform<UniformFloatInstance>("timeshift")->setValue(mProperties.mTimeShift->mValue);
 		ubo->getOrCreateUniform<UniformVec4Instance>("colorOne")->setValue(mProperties.mColorOne->mValue.toVec4());
 		ubo->getOrCreateUniform<UniformVec4Instance>("colorTwo")->setValue(mProperties.mColorTwo->mValue.toVec4());

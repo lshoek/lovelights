@@ -435,7 +435,7 @@
                     },
                     "SelectItemIndex": "LineParameterSelect",
                     "RandomizePlaylist": false,
-                    "Enable": true,
+                    "Enable": false,
                     "Verbose": true
                 }
             ],
@@ -795,33 +795,34 @@
                 },
                 {
                     "Type": "nap::ParameterFloat",
-                    "mID": "LineWavelengthParam",
-                    "Name": "Wavelength",
-                    "Value": 1.0,
-                    "Minimum": 0.0,
-                    "Maximum": 1.0
-                },
-                {
-                    "Type": "nap::ParameterFloat",
                     "mID": "LineClockSpeedParam",
                     "Name": "ClockSpeed",
                     "Value": 1.0,
                     "Minimum": 0.0,
                     "Maximum": 4.0
                 },
-                {
-                    "Type": "nap::ParameterFloat",
-                    "mID": "LineOffsetParam",
-                    "Name": "Offset",
-                    "Value": 0.0,
-                    "Minimum": 0.0,
-                    "Maximum": 1.0
-                },
+
                 {
                     "Type": "nap::ParameterFloat",
                     "mID": "LineAmplitudeParam",
                     "Name": "Amplitude",
                     "Value": 0.5,
+                    "Minimum": 0.0,
+                    "Maximum": 1.0
+                },
+                {
+                    "Type": "nap::ParameterFloat",
+                    "mID": "LineWavelengthParam",
+                    "Name": "Wavelength",
+                    "Value": 1.0,
+                    "Minimum": 0.0,
+                    "Maximum": 10.0
+                },
+                {
+                    "Type": "nap::ParameterFloat",
+                    "mID": "LineOffsetParam",
+                    "Name": "Offset",
+                    "Value": 0.0,
                     "Minimum": 0.0,
                     "Maximum": 1.0
                 },

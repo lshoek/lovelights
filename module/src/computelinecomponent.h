@@ -86,18 +86,10 @@ namespace nap
 		LineMesh* mLineMesh = nullptr;
 		NoiseProperties mProperties;
 
-		double mClockSpeed = 1.0;
 		double mElapsedClockTime = 0.0;
 		glm::vec3 mRandomSeed;
 		uint mBufferIndex = 0;
 		bool mReadback = false;
 		bool mResetStorage = false;
-
-		math::SmoothOperator<double> mWavelengthSmoother	{ 1.0, 0.1 };
-		math::SmoothOperator<double> mLinePosFreqSmoother	{ 1.0, 0.1 };
-		math::SmoothOperator<double> mAmplitudeSmoother		{ 1.0, 0.1 };
-		math::SmoothOperator<double> mSpeedSmoother			{ 0.0, 0.1 };
-		math::SmoothOperator<double> mOffsetSmoother		{ 0.0, 0.1 };
-		math::SmoothOperator<double> mShiftSmoother			{ 0.0, 0.1 };
 	};
 }
