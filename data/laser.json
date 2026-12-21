@@ -142,6 +142,7 @@
                             255
                         ]
                     },
+                    "Clear": true,
                     "SampleShading": true,
                     "PreserveAspect": false
                 }
@@ -215,7 +216,6 @@
                         "Brightness": "LineBrightnessParam",
                         "SmoothTime": 0.10000000149011612
                     },
-                    "ClockSpeed": 1.0,
                     "Readback": true,
                     "ResetStorage": true
                 }
@@ -443,6 +443,53 @@
         },
         {
             "Type": "nap::Entity",
+            "mID": "PointEntity",
+            "Components": [
+                {
+                    "Type": "nap::TransformComponent",
+                    "mID": "TransformPoint",
+                    "Properties": {
+                        "Translate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "Rotate": {
+                            "x": 0.0,
+                            "y": 0.0,
+                            "z": 0.0
+                        },
+                        "Scale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1.0
+                        },
+                        "UniformScale": 1.0
+                    }
+                },
+                {
+                    "Type": "nap::RenderPointComponent",
+                    "mID": "RenderPointComponent",
+                    "Visible": true,
+                    "Tags": [],
+                    "Layer": "",
+                    "MaterialInstance": {
+                        "Uniforms": [],
+                        "Samplers": [],
+                        "Buffers": [],
+                        "Constants": [],
+                        "Material": "PointMaterial",
+                        "BlendMode": "NotSet",
+                        "DepthMode": "NotSet"
+                    },
+                    "PointSize": 2.0,
+                    "PointMesh": "PointMesh"
+                }
+            ],
+            "Children": []
+        },
+        {
+            "Type": "nap::Entity",
             "mID": "RenderCameraEntity",
             "Components": [
                 {
@@ -567,6 +614,7 @@
                             255
                         ]
                     },
+                    "Clear": true,
                     "SampleShading": false,
                     "PreserveAspect": false
                 },
@@ -654,6 +702,7 @@
                             255
                         ]
                     },
+                    "Clear": true,
                     "SampleShading": false,
                     "PreserveAspect": true
                 }
@@ -689,6 +738,7 @@
             ],
             "Children": [
                 "LineEntity",
+                "PointEntity",
                 "LaserEntity"
             ]
         },
@@ -752,9 +802,8 @@
         {
             "Type": "nap::LineMesh",
             "mID": "LineMesh",
-            "PolyLine": "LineInput",
             "Usage": "Static",
-            "Count": 1024
+            "PolyLine": "LineInput"
         },
         {
             "Type": "nap::OSCReceiver",
@@ -801,7 +850,6 @@
                     "Minimum": 0.0,
                     "Maximum": 4.0
                 },
-
                 {
                     "Type": "nap::ParameterFloat",
                     "mID": "LineAmplitudeParam",
@@ -905,6 +953,37 @@
                 "ParametersTransformGUI",
                 "ParametersOSCGUI"
             ]
+        },
+        {
+            "Type": "nap::PlaneMesh",
+            "mID": "PlaneMesh",
+            "Usage": "Static",
+            "CullMode": "Back",
+            "PolygonMode": "Fill",
+            "Size": {
+                "x": 0.5,
+                "y": 0.5
+            },
+            "Position": {
+                "x": 0.0,
+                "y": 0.0
+            },
+            "Color": {
+                "Values": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "Rows": 1,
+            "Columns": 1
+        },
+        {
+            "Type": "nap::PointMesh",
+            "mID": "PointMesh",
+            "Usage": "Static",
+            "Mesh": "ScatterPointBox"
         },
         {
             "Type": "nap::RenderTagGroup",
@@ -1263,6 +1342,42 @@
                     "RestrictModuleIncludes": false
                 },
                 {
+                    "Type": "nap::Material",
+                    "mID": "PointMaterial",
+                    "Uniforms": [],
+                    "Samplers": [],
+                    "Buffers": [],
+                    "Constants": [],
+                    "Shader": "PointShader",
+                    "VertexAttributeBindings": [
+                        {
+                            "MeshAttributeID": "Position",
+                            "ShaderAttributeID": "in_Position"
+                        },
+                        {
+                            "MeshAttributeID": "UV0",
+                            "ShaderAttributeID": "in_UV0"
+                        },
+                        {
+                            "MeshAttributeID": "Color0",
+                            "ShaderAttributeID": "in_Color0"
+                        },
+                        {
+                            "MeshAttributeID": "Normal",
+                            "ShaderAttributeID": "in_Normals"
+                        }
+                    ],
+                    "BlendMode": "Opaque",
+                    "DepthMode": "InheritFromBlendMode"
+                },
+                {
+                    "Type": "nap::ShaderFromFile",
+                    "mID": "PointShader",
+                    "VertShader": "shaders/point.vert",
+                    "FragShader": "shaders/point.frag",
+                    "RestrictModuleIncludes": false
+                },
+                {
                     "Type": "nap::ShaderFromFile",
                     "mID": "CompositeShader",
                     "VertShader": "shaders/composite.vert",
@@ -1346,6 +1461,13 @@
                 }
             ],
             "Children": []
+        },
+        {
+            "Type": "nap::ScatterPointsMesh",
+            "mID": "ScatterPointBox",
+            "Usage": "Static",
+            "ReferenceMesh": "PlaneMesh",
+            "PointCount": 1024
         },
         {
             "Type": "nap::Scene",
