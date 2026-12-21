@@ -1,0 +1,43 @@
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#version 450
+
+#extension GL_GOOGLE_include_directive : enable
+#include "noise.glslinc"
+
+layout(local_size_x_id = 0) in;
+
+// The MAX_GROUP_SIZE_X value is overwritten on pipeline creation
+layout(constant_id = 0) const uint MAX_GROUP_SIZE_X = 32;
+
+// Storage
+layout(std430) restrict writeonly buffer OutPositions
+{
+	vec4 outpositions[];
+};
+
+layout(std430) restrict readonly buffer InPositions
+{
+	vec4 inpositions[];
+};
+
+uniform UBO
+{
+	float velocity;
+	float deltaTime;
+} ubo;
+
+void main()
+{
+	const uint gid = gl_GlobalInvocationID.x;
+	const vec4 p = inpositions[gid];
+
+	// Seed on index and current position
+	const vec3 seed = vec3(float(gid));
+
+	// Noise direction, roughly in [-1, 1]
+	const vec3 dir = simplexd(seed).xyz;
+
+	outpositions[gid] = vec4(p.xyz + normalize(dir) * ubo.velocity * ubo.deltaTime, 1.0);
+}

@@ -37,7 +37,6 @@ namespace nap
 
 		MaterialInstanceResource mMaterialInstance;								///< Property: 'Material' The material instance resource
 		float mLineWidth = 1.0f;												///< Property: 'LineWidth' line stroke width
-		float mPointSize = 32.0f;												///< Property: 'PointSize' point size
 
 		ComponentPtr<ComputeLineComponent> mComputeLine;
 	};

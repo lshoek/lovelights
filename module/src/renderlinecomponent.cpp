@@ -15,7 +15,6 @@
 RTTI_BEGIN_CLASS(nap::RenderLineComponent)
 	RTTI_PROPERTY("MaterialInstance",	&nap::RenderLineComponent::mMaterialInstance,	nap::rtti::EPropertyMetaData::Default)
 	RTTI_PROPERTY("LineWidth",			&nap::RenderLineComponent::mLineWidth,			nap::rtti::EPropertyMetaData::Default)
-	RTTI_PROPERTY("PointSize",			&nap::RenderLineComponent::mPointSize,			nap::rtti::EPropertyMetaData::Default)
 	RTTI_PROPERTY("ComputeLine",		&nap::RenderLineComponent::mComputeLine,		nap::rtti::EPropertyMetaData::Required)
 RTTI_END_CLASS
 

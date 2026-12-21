@@ -218,6 +218,34 @@
                     },
                     "Readback": true,
                     "ResetStorage": true
+                },
+                {
+                    "Type": "nap::ComputePointsComponent",
+                    "mID": "ComputePoints",
+                    "Enabled": true,
+                    "ComputeMaterialInstance": {
+                        "Uniforms": [],
+                        "Samplers": [],
+                        "Buffers": [
+                            {
+                                "Type": "nap::BufferBindingVec4",
+                                "mID": "PointsInPositions",
+                                "Name": "InPositions",
+                                "Buffer": "VertexBufferVec4Dummy"
+                            },
+                            {
+                                "Type": "nap::BufferBindingVec4",
+                                "mID": "PointsOutPositions",
+                                "Name": "OutPositions",
+                                "Buffer": "VertexBufferVec4Dummy"
+                            }
+                        ],
+                        "Constants": [],
+                        "ComputeMaterial": "ComputePointsMaterial"
+                    },
+                    "Invocations": 1,
+                    "PointMesh": "PointMesh",
+                    "Velocity": 0.02
                 }
             ],
             "Children": []
@@ -1302,6 +1330,22 @@
                     "Type": "nap::ComputeShaderFromFile",
                     "mID": "ComputeLineShader",
                     "ComputeShader": "shaders/line.comp",
+                    "EnableMaxGroupSizeDefault": false,
+                    "RestrictModuleIncludes": false
+                },
+                {
+                    "Type": "nap::ComputeMaterial",
+                    "mID": "ComputePointsMaterial",
+                    "Uniforms": [],
+                    "Samplers": [],
+                    "Buffers": [],
+                    "Constants": [],
+                    "Shader": "ComputePointsShader"
+                },
+                {
+                    "Type": "nap::ComputeShaderFromFile",
+                    "mID": "ComputePointsShader",
+                    "ComputeShader": "shaders/points.comp",
                     "EnableMaxGroupSizeDefault": false,
                     "RestrictModuleIncludes": false
                 },
